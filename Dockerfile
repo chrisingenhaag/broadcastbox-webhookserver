@@ -4,7 +4,7 @@ COPY . .
 RUN go build -o webhookserver main.go
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 COPY --from=builder /app/webhookserver .
 USER 65534
