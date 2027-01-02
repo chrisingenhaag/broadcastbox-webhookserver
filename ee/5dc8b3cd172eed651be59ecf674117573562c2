@@ -1,0 +1,14 @@
+.github/workflows/release.yml
+  h_62dd826f025e7a 42-43,45,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee5dc8b3cd172eed651be59ecf674117573562c2",
+  "prompts": {},
+  "humans": {
+    "h_62dd826f025e7a": {
+      "author": "Christian Ingenhaag <christian.ingenhaag@googlemail.com>"
+    }
+  }
+}
