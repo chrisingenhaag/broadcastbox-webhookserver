@@ -39,10 +39,10 @@ jobs:
           DOCKER_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           DOCKER_REGISTRY_USER: ${{ github.actor }}
         run: |
-          npx --yes semantic-release@25 | tee release.log
-          VERSION=$(grep -oE 'Published release v?[0-9]+\.[0-9]+\.[0-9]+' release.log | tail -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          npx --yes semantic-release@26 | tee release.log
+          VERSION=$(grep -oE 'Release v?[0-9]+\.[0-9]+\.[0-9]+ published' release.log | tail -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           if [ -z "$VERSION" ]; then
-            VERSION=$(grep -oE 'Created tag: v?[0-9]+\.[0-9]+\.[0-9]+' release.log | tail -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+            VERSION=$(grep -oE 'Created tag v?[0-9]+\.[0-9]+\.[0-9]+' release.log | tail -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')     
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
